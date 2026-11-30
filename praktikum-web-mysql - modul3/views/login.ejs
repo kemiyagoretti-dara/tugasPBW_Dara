@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - E-Library</title>
+    <!-- Menggunakan Bootstrap 5 CDN untuk tampilan cepat dan rapi -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .login-container { max-width: 450px; margin-top: 100px; }
+    </style>
+</head>
+<body>
+
+<div class="container login-container">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white text-center py-3">
+            <h4 class="mb-0">📚 E-Library Login</h4>
+        </div>
+        <div class="card-body p-4">
+            
+            <!-- Alert Menampilkan Pesan Error dari Controller -->
+            <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    ⚠️ <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <% } %>
+
+            <form action="/login" method="POST">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Alamat Email</label>
+                    <input type="email" name="email" id="email" class="form-control" placeholder="nama@email.com" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" name="password" id="password" class="form-control" placeholder="Masukkan password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 mt-2">Masuk ke Akun</button>
+            </form>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <p class="mb-0 text-muted">Belum punya akun member? <a href="/register" class="text-decoration-none fw-bold">Daftar Sekarang</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://jsdelivr.net"></script>
+</body>
+</html>

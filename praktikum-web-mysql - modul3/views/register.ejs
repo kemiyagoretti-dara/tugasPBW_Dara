@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Member - E-Library</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .register-container { max-width: 500px; margin-top: 80px; }
+    </style>
+</head>
+<body>
+
+<div class="container register-container">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white text-center py-3">
+            <h4 class="mb-0">📝 Pendaftaran Member Baru</h4>
+        </div>
+        <div class="card-body p-4">
+
+            <!-- Alert Menampilkan Pesan Error Terkait Duplikasi Email, dll -->
+            <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    ⚠️ <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <% } %>
+
+            <form action="/register" method="POST">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Nama Lengkap</label>
+                    <input type="text" name="name" id="name" class="form-control" placeholder="Masukkan nama lengkap Anda" max="100" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Alamat Email</label>
+                    <input type="email" name="email" id="email" class="form-control" placeholder="contoh@email.com" max="100" required>
+                    <div class="form-text">Kami tidak akan pernah membagikan email Anda kepada orang lain.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" name="password" id="password" class="form-control" placeholder="Minimal 6 karakter" minlength="6" required>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-2 mt-2">Daftar Sebagai Member</button>
+            </form>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <p class="mb-0 text-muted">Sudah memiliki akun? <a href="/login" class="text-decoration-none fw-bold">Login Disini</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://jsdelivr.net"></script>
+</body>
+</html>

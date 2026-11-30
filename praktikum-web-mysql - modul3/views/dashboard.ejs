@@ -1,0 +1,29 @@
+<!-- SISI KIRI: FORM BERDASARKAN ROLE -->
+<div class="col-lg-4 mb-4">
+    <% if (user.role === 'admin') { %>
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white">➕ Tambah Buku Baru (Admin Only)</div>
+            <div class="card-body">
+                <form action="/books/add" method="POST">
+                    <div class="mb-2"><label>Judul Buku</label><input type="text" name="title" class="form-control" required></div>
+                    <div class="mb-2"><label>ID Penulis</label><input type="number" name="author_id" class="form-control" required></div>
+                    <div class="mb-2"><label>Tahun Terbit</label><input type="number" name="published_year" class="form-control" required></div>
+                    <div class="mb-3"><label>Stok</label><input type="number" name="stock" class="form-control" value="0" required></div>
+                    <button type="submit" class="btn btn-primary w-100">Simpan Ke Katalog</button>
+                </form>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="card border-warning">
+            <div class="card-header bg-warning text-dark">💡 Formulir Usulan Buku (Member)</div>
+            <div class="card-body">
+                <form action="/books/propose" method="POST">
+                    <div class="mb-2"><label>Judul Buku Usulan</label><input type="text" name="title" class="form-control" required></div>
+                    <div class="mb-2"><label>Nama Penulis</label><input type="text" name="author_name" class="form-control" required></div>
+                    <div class="mb-3"><label>Alasan</label><textarea name="reason" class="form-control" rows="3"></textarea></div>
+                    <button type="submit" class="btn btn-warning w-100">Kirim Usulan</button>
+                </form>
+            </div>
+        </div>
+    <% } %>
+</div>
